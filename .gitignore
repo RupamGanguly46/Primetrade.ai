@@ -1,0 +1,130 @@
+# ══════════════════════════════════════════════════════
+#  Primetrade.ai — .gitignore
+# ══════════════════════════════════════════════════════
+
+# ─── Secrets & Credentials ───────────────────────────
+.env
+.env.local
+.env.*.local
+*.env
+!*.env.example
+firebase-service-account.json
+*-service-account.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+secrets/
+credentials/
+
+# ─── Python ──────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+*.egg-info/
+build/
+*.egg
+*.whl
+.mypy_cache/
+.ruff_cache/
+.pytype/
+
+# ─── Large Data Files & Datasets ─────────────────────
+*.csv
+*.parquet
+*.feather
+*.hdf5
+*.h5
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.db
+*.sqlite
+*.sqlite3
+
+# ─── Backend: Generated / Runtime Artifacts ──────────
+backend/uploads/
+backend/static/graphs/
+backend/static/cleaned/
+backend/precomputed/graphs/
+backend/precomputed/homepage_data.json
+backend/data/
+
+# Keep placeholder files so directories are tracked
+!backend/uploads/.gitkeep
+!backend/static/graphs/.gitkeep
+!backend/static/cleaned/.gitkeep
+!backend/precomputed/graphs/.gitkeep
+!backend/data/.gitkeep
+
+# ─── Assignment / Raw Data Folder ────────────────────
+# Contains large CSVs and task docs — not for public repo
+Assignment/
+
+# ─── Node / Frontend ─────────────────────────────────
+node_modules/
+**/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.vite/
+frontend/coverage/
+.eslintcache
+*.tsbuildinfo
+
+# ─── Logs ────────────────────────────────────────────
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ─── OS / IDE ─────────────────────────────────────────
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ─── Docker ───────────────────────────────────────────
+.dockerignore
+
+# ─── AWS / Cloud ──────────────────────────────────────
+.aws/
+.azure/
+.gcloud/
+
+# ─── Temporary / Misc ────────────────────────────────
+*.tmp
+*.bak
+*.orig
+*.patch
+.temp/
+tmp/
