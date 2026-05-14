@@ -1,0 +1,53 @@
+version: "3.9"
+
+services:
+  api:
+    build: .
+    image: primetrade-api:latest
+    container_name: primetrade-api
+    ports:
+      - "8000:8000"
+    environment:
+      # ── LLM Keys ──────────────────────────────────────────────────────
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - HUGGINGFACE_API_KEY=${HUGGINGFACE_API_KEY}
+
+      # ── Firebase (inline JSON — no file needed on server) ─────────────
+      # Set FIREBASE_CREDENTIALS_JSON to the raw JSON content of your
+      # firebase-service-account.json file (single-line string).
+      - FIREBASE_CREDENTIALS_JSON=${FIREBASE_CREDENTIALS_JSON}
+
+      # ── CORS ──────────────────────────────────────────────────────────
+      # Replace with your actual CloudFront/S3 URL after deploying frontend
+      - CORS_ORIGINS=${CORS_ORIGINS:-*}
+
+      # ── Limits ────────────────────────────────────────────────────────
+      - MAX_UPLOAD_MB=${MAX_UPLOAD_MB:-100}
+      - CODE_EXEC_TIMEOUT=${CODE_EXEC_TIMEOUT:-180}
+
+      # ── Directory paths (defaults work inside container) ──────────────
+      - UPLOAD_DIR=./uploads
+      - STATIC_DIR=./static
+      - PRECOMPUTED_DIR=./precomputed
+      - DATA_DIR=./data
+
+    volumes:
+      # Persist user uploads and generated graphs across container restarts
+      - primetrade_uploads:/app/uploads
+      - primetrade_static:/app/static
+      - primetrade_precomputed:/app/precomputed
+      - primetrade_data:/app/data
+
+    restart: unless-stopped
+
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  primetrade_uploads:
+  primetrade_static:
+  primetrade_precomputed:
+  primetrade_data:

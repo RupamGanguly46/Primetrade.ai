@@ -1,0 +1,50 @@
+name: Deploy Backend to EC2
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/deploy-backend.yml'
+  workflow_dispatch:  # Allow manual trigger
+
+jobs:
+  deploy:
+    name: Pull & Restart on EC2
+    runs-on: ubuntu-latest
+
+    steps:
+      # ── 1. Checkout ────────────────────────────────────────────────
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # ── 2. SSH into EC2 and deploy ─────────────────────────────────
+      - name: Deploy to EC2 via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ec2-user
+          key: ${{ secrets.EC2_SSH_PRIVATE_KEY }}
+          port: 22
+          timeout: 300s
+          script: |
+            set -e
+            echo "=== Pulling latest code ==="
+            cd /opt/primetrade
+            git pull origin main
+
+            echo "=== Rebuilding and restarting container ==="
+            cd /opt/primetrade/backend
+            set -a
+            source /opt/primetrade/backend/.env.prod
+            set +a
+
+            docker-compose -f docker-compose.prod.yml pull 2>/dev/null || true
+            docker-compose -f docker-compose.prod.yml up -d --build --remove-orphans
+
+            echo "=== Waiting for health check ==="
+            sleep 10
+            curl -f http://localhost:8000/health || (echo "Health check failed!" && exit 1)
+
+            echo "=== Deploy complete! ==="
+            docker ps --filter name=primetrade-api --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
