@@ -21,7 +21,7 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=10s --start-period=15s --retries=3 \
     CMD curl -f http://localhost:8000/health || exit 1
 
-# 1 worker = suitable for t2.micro (1 vCPU, 1 GB RAM)
-# Increase to 2 if you upgrade the instance
+# 1 worker is the right choice for t3.micro (1 GB RAM is the bottleneck, not CPU)
+# t3.micro has burstable 2 vCPU but only 1 GB RAM — pandas/matplotlib are memory-hungry
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", \
      "--workers", "1", "--timeout-keep-alive", "75"]

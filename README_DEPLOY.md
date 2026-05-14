@@ -35,7 +35,9 @@ Copy the output (a single long JSON string). You'll paste it as `FIREBASE_CREDEN
 
 ---
 
-## Part 2 — Backend: Launch EC2 t2.micro
+## Part 2 — Backend: Launch EC2 t3.micro
+
+> **Note:** AWS shows t3.micro (not t2.micro) as the free-tier eligible option in many regions and newer accounts. t3.micro is actually slightly better — burstable 2 vCPU, 1 GB RAM.
 
 ### 2.1 Launch the Instance
 
@@ -43,7 +45,7 @@ Copy the output (a single long JSON string). You'll paste it as `FIREBASE_CREDEN
 2. Settings:
    - **Name**: `primetrade-backend`
    - **AMI**: `Amazon Linux 2023` (free tier eligible ✓)
-   - **Instance type**: `t2.micro` (free tier eligible ✓)
+   - **Instance type**: `t3.micro` ← select this (free tier eligible ✓)
    - **Key pair**: Create a new one → download the `.pem` file → **save it safely**
 
 ### 2.2 Configure Security Group
@@ -205,7 +207,7 @@ docker-compose -f docker-compose.prod.yml up -d
 
 | Service | Free Tier Limit | Expected Usage |
 |---------|----------------|----------------|
-| EC2 t2.micro | 750 hrs/month (12 months) | ~720 hrs/month ✓ |
+| EC2 t3.micro | 750 hrs/month (12 months) | ~720 hrs/month ✓ |
 | S3 Storage | 5 GB | <100 MB ✓ |
 | S3 Requests | 20,000 GET / 2,000 PUT | Low ✓ |
 | CloudFront | 50 GB transfer, 10M requests | Low ✓ |
