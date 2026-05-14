@@ -41,7 +41,6 @@ cd "$REPO_DIR/backend"
 # IMPORTANT: Replace every placeholder below with your actual values
 # before pasting this script into EC2 User Data.
 cat > /opt/primetrade/backend/.env.prod << 'ENVEOF'
-GEMINI_API_KEY=REPLACE_WITH_YOUR_GEMINI_KEY
 HUGGINGFACE_API_KEY=REPLACE_WITH_YOUR_HF_KEY
 FIREBASE_CREDENTIALS_JSON=REPLACE_WITH_MINIFIED_JSON_OF_SERVICE_ACCOUNT
 CORS_ORIGINS=REPLACE_WITH_YOUR_CLOUDFRONT_URL

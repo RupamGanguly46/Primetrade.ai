@@ -10,7 +10,6 @@ import logging
 import warnings
 
 # Suppress library deprecation warnings for cleaner logs
-warnings.filterwarnings("ignore", category=FutureWarning, module="langchain_google_genai")
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 
 from config import settings
